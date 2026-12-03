@@ -348,8 +348,9 @@ function buildMetadata(metadata) {
     architectures: strList(metadata.architectures),
     website: str(metadata.website),
     supportUrl: str(metadata.supportUrl),
-    globalMemoryLimit: str(metadata.globalMemoryLimit),
-    attributes: attributes(metadata.attributes)
+    globalMemoryLimit: str(metadata.globalMemoryLimit)
+    // `metadata.attributes` is deprecated by the 2.3.0 schema in favour of the
+    // top-level `attributes`, so the wizard never writes it.
   })
 }
 
@@ -1216,7 +1217,6 @@ function validateRawCommand(command, where, errors) {
  */
 function validateRawState(data, errors, warnings) {
   validateAttributeText(data.attributes, 'Devfile attributes', errors)
-  validateAttributeText(data.metadata?.attributes, 'Metadata attributes', errors)
 
   checkMapEntries(data.variables, 'Variables', 'variable', errors)
   for (const variable of data.variables || []) {
