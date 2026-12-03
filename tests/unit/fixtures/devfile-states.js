@@ -304,8 +304,7 @@ function baseState() {
       architectures: ['amd64', 'arm64'],
       website: 'https://devfile.io',
       supportUrl: 'https://devfile.io/docs',
-      globalMemoryLimit: '2674Mi',
-      attributes: 'alpha.build-context: .'
+      globalMemoryLimit: '2674Mi'
     },
     attributes: 'controller.devfile.io/devworkspace-config:\n  name: config\n  namespace: devfile',
     parent: null,

@@ -183,14 +183,6 @@ export default function MetadataStep() {
         />
       </FormSection>
 
-      <CollapsibleSection title="Metadata attributes" description="Free-form attributes attached to the metadata">
-        <AttributesEditor
-          name="metadata-attributes"
-          value={metadata.attributes || ''}
-          onChange={(text) => updateMetadata({ attributes: text })}
-        />
-      </CollapsibleSection>
-
       <CollapsibleSection title="Devfile attributes" description="Free-form attributes attached to the devfile itself">
         <AttributesEditor
           name="devfile-attributes"
@@ -198,7 +190,7 @@ export default function MetadataStep() {
           onChange={(text) =>
             dispatch({ type: actions.SET_SECTION, payload: { section: 'attributes', value: text } })
           }
-          helpText="For example controller.devfile.io/storage-type or che-theia plugin settings."
+          helpText="For example controller.devfile.io/storage-type or pod-overrides."
         />
       </CollapsibleSection>
 
