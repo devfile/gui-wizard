@@ -44,6 +44,13 @@ function schemaPaths(node, prefix = '') {
   return paths
 }
 
+/**
+ * Schema fields the wizard deliberately never generates because the schema
+ * itself deprecates them. `metadata.attributes` is superseded by the top-level
+ * `attributes`, and only the latter is honoured by DevWorkspace.
+ */
+const DEPRECATED_PATHS = new Set(['metadata.attributes'])
+
 /** Every field a generated devfile actually contains, in the same notation. */
 function instancePaths(value, prefix = '', found = new Set()) {
   if (Array.isArray(value)) {
@@ -65,6 +72,17 @@ function instancePaths(value, prefix = '', found = new Set()) {
 test.describe('devfile 2.3.0 schema', () => {
   test('the vendored schema is the 2.3.0 one', () => {
     expect(schema.title).toBe('Devfile schema - Version 2.3.0')
+  })
+
+  test('the skipped fields are the ones the schema deprecates', () => {
+    for (const path of DEPRECATED_PATHS) {
+      const field = path
+        .split('.')
+        .reduce((node, key) => node?.properties?.[key], schema)
+
+      expect(field, `${path} is no longer part of the schema`).toBeTruthy()
+      expect(field.description, `${path} is no longer deprecated`).toContain('Deprecated')
+    }
   })
 
   test('generated devfiles validate against the schema', () => {
@@ -94,7 +112,9 @@ test.describe('devfile 2.3.0 schema', () => {
       instancePaths(buildDevfile(state), '', generated)
     }
 
-    const missing = schemaPaths(schema).filter((path) => !generated.has(path))
+    const missing = schemaPaths(schema).filter(
+      (path) => !generated.has(path) && !DEPRECATED_PATHS.has(path)
+    )
 
     expect(missing, `fields the wizard never generates: ${missing.join(', ')}`).toEqual([])
   })

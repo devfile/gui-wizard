@@ -1,8 +1,8 @@
 # Devfile 2.3.0 Schema Coverage
 
-The wizard covers the **whole** [devfile 2.3.0 schema](https://devfile.io/docs/2.3.0/devfile-schema):
-every field below can be produced through the UI, and nothing outside the schema is ever written
-to the generated `devfile.yaml`.
+The wizard covers the **whole** [devfile 2.3.0 schema](https://devfile.io/docs/2.3.0/devfile-schema)
+apart from the fields the schema itself deprecates: every field below can be produced through the
+UI, and nothing outside the schema is ever written to the generated `devfile.yaml`.
 
 Both claims are enforced by tests. `tests/unit/schema-coverage.spec.js` walks the published schema
 (vendored in `tests/schema/devfile-2.3.0.json`) and fails if the wizard cannot generate one of its
@@ -25,7 +25,12 @@ fields, or if it generates a field the schema does not define.
 ## metadata
 
 `name`, `version`, `displayName`, `description`, `icon`, `language`, `projectType`, `provider`,
-`tags`, `architectures`, `website`, `supportUrl`, `globalMemoryLimit`, `attributes`.
+`tags`, `architectures`, `website`, `supportUrl`, `globalMemoryLimit`.
+
+`metadata.attributes` is the one schema field the wizard does not offer: the schema deprecates it
+in favour of the top-level `attributes`, which is also the only one DevWorkspace honours for
+settings such as `controller.devfile.io/storage-type` or `pod-overrides`. The coverage test keeps a
+list of such deprecated fields and checks the schema still marks them as deprecated.
 
 `generateName` is also offered. It is not part of the schema, but `metadata` accepts additional
 properties and Eclipse Che stacks use it to get a unique workspace name per start. It is mutually

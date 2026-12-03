@@ -352,8 +352,7 @@ export function createInitialDevfileData() {
       architectures: [],
       website: '',
       supportUrl: '',
-      globalMemoryLimit: '',
-      attributes: ''
+      globalMemoryLimit: ''
     },
     attributes: '',
     parent: null,

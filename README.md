@@ -281,8 +281,7 @@ The wizard covers the whole devfile 2.3.0 schema:
 - **Commands**: exec, apply and composite, each with a group, a label and attributes
 - **Events**: preStart, postStart, preStop, postStop
 - **Variables**: string substitution with `{{variable}}` syntax
-- **Attributes**: free-form YAML on the devfile, metadata, components, commands, projects and
-  endpoints
+- **Attributes**: free-form YAML on the devfile, components, commands, projects and endpoints
 
 [`SCHEMA_COVERAGE.md`](SCHEMA_COVERAGE.md) lists every field and the validation rules applied on
 top of the schema.
