@@ -86,7 +86,9 @@ feedback: errors are shown on their step and disable the download, warnings do n
 Hitting Tab in an empty field inserts its placeholder — the example value — instead of moving the
 focus, in plain fields, in the devfile attributes textarea and in the nested editors. A second Tab
 navigates as usual, a field that already has a value is left alone, and so are the fields whose
-placeholder only describes what the default is (`fillOnTab={false}`).
+placeholder only describes what the default is (`fillOnTab={false}`). The same opt-out keeps the
+fill away from a field that conflicts with one already set, such as the mutually exclusive
+`name` and `generateName`.
 
 ## Updating the schema
 

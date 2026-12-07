@@ -38,7 +38,8 @@ The application is stateless - all devfile generation happens client-side with n
 - `src/components/forms/` - the field primitives. Placeholders are treated as example values:
   `FormInput`/`FormTextarea` insert the placeholder when Tab is hit in the empty field
   (`usePlaceholderFill`), so a placeholder that only describes a default instead of showing a value
-  has to opt out with `fillOnTab={false}`.
+  has to opt out with `fillOnTab={false}`, and so does a field whose example would conflict with
+  another field that is already set.
 
 ### Adding a schema field
 
