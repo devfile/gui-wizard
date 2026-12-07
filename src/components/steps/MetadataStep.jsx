@@ -53,6 +53,9 @@ export default function MetadataStep() {
           maxLength={63}
           placeholder="my-project"
           helpText="Lowercase alphanumeric with dashes, max 63 characters"
+          // Filling in an example would clash with the generateName below, so
+          // only the identifier that is still free offers the Tab fill.
+          fillOnTab={!metadata.generateName}
         />
 
         <FormInput
@@ -62,6 +65,7 @@ export default function MetadataStep() {
           onChange={handleChange}
           placeholder="my-project-"
           helpText="Prefix used to generate a unique workspace name. Mutually exclusive with the name above."
+          fillOnTab={!metadata.name}
         />
 
         <FormInput

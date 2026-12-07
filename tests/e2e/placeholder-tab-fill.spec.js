@@ -55,6 +55,30 @@ test.describe('Tab fills the placeholder', () => {
     await expect(description).not.toBeFocused()
   })
 
+  test('does not fill an identifier its counterpart already rules out', async ({ page }) => {
+    await page.goto('/')
+
+    // `name` and `generateName` are mutually exclusive, so filling the empty one
+    // would make the devfile invalid and block the download.
+    const name = page.locator('input[name="name"]')
+    const generateName = page.locator('input[name="generateName"]')
+
+    await name.fill('tab-fill')
+    await generateName.focus()
+    await expect(page.getByText('Tab', { exact: true })).toBeHidden()
+    await page.keyboard.press('Tab')
+    await expect(generateName).toHaveValue('')
+    await expect(generateName).not.toBeFocused()
+
+    // The other way around too.
+    await name.fill('')
+    await generateName.fill('tab-fill-')
+    await name.focus()
+    await page.keyboard.press('Tab')
+    await expect(name).toHaveValue('')
+    await expect(name).not.toBeFocused()
+  })
+
   test('is available in the nested editors', async ({ page }) => {
     await page.goto('/')
     await page.fill('input[name="name"]', 'tab-fill')
