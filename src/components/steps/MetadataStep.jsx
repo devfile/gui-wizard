@@ -90,6 +90,7 @@ export default function MetadataStep() {
           value={metadata.description}
           onChange={handleChange}
           placeholder="A brief description of the stack"
+          fillOnTab={false}
           rows={3}
         />
 

@@ -81,6 +81,13 @@ Walks the sections the Quarkus example does not use: the parent step, the three 
 five component types, all three command types and variables. It also covers the validation
 feedback: errors are shown on their step and disable the download, warnings do not.
 
+### `tests/e2e/placeholder-tab-fill.spec.js`
+
+Hitting Tab in an empty field inserts its placeholder — the example value — instead of moving the
+focus, in plain fields, in the devfile attributes textarea and in the nested editors. A second Tab
+navigates as usual, a field that already has a value is left alone, and so are the fields whose
+placeholder only describes what the default is (`fillOnTab={false}`).
+
 ## Updating the schema
 
 The vendored schema comes from the devfile project:
