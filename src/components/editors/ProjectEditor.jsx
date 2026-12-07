@@ -38,6 +38,7 @@ export default function ProjectEditor({ index, value, onChange, kind = 'projects
             value={value.description || ''}
             onChange={(event) => update({ description: event.target.value })}
             placeholder="A starter project for ..."
+            fillOnTab={false}
           />
           <FormInput
             name={`${prefix}-subDir-${index}`}

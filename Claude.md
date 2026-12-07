@@ -35,6 +35,10 @@ The application is stateless - all devfile generation happens client-side with n
   where `partial` relaxes the required fields and keeps booleans tri-state.
 - `src/components/steps/` - one component per entry of `WIZARD_STEPS`, wired in
   `WizardContainer` by step id.
+- `src/components/forms/` - the field primitives. Placeholders are treated as example values:
+  `FormInput`/`FormTextarea` insert the placeholder when Tab is hit in the empty field
+  (`usePlaceholderFill`), so a placeholder that only describes a default instead of showing a value
+  has to opt out with `fillOnTab={false}`.
 
 ### Adding a schema field
 
