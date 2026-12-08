@@ -34,8 +34,12 @@ export default function YamlPreview({ inSidebar = false }) {
           {copied ? 'Copied!' : 'Copy'}
         </Button>
       </div>
-      <div className="bg-gray-900 rounded-lg p-4 overflow-auto max-h-96">
-        <pre className="text-xs text-gray-100 font-mono whitespace-pre-wrap" data-testid="yaml-preview">
+      <div
+        className={`bg-gray-900 rounded-lg p-4 overflow-auto ${
+          inSidebar ? 'max-h-[calc(100vh-10rem)]' : 'max-h-[70vh]'
+        }`}
+      >
+        <pre className="text-xs text-gray-100 font-mono whitespace-pre" data-testid="yaml-preview">
           {yamlContent}
         </pre>
       </div>
