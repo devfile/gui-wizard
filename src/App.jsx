@@ -33,11 +33,11 @@ function App() {
         </header>
 
         <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-3 lg:gap-8">
-            <div className="lg:col-span-2">
+          <div className="lg:grid lg:grid-cols-3 lg:gap-8 xl:grid-cols-5">
+            <div className="lg:col-span-2 min-w-0 xl:col-span-3">
               <WizardContainer />
             </div>
-            <div className="hidden lg:block mt-8 lg:mt-0">
+            <div className="hidden lg:block min-w-0 mt-8 lg:mt-0 xl:col-span-2">
               <YamlPreview inSidebar={true} />
             </div>
           </div>
